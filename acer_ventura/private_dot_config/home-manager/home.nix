@@ -1,5 +1,5 @@
 
-{ pkgs, ... }:
+{ pkgs, pkgs-unstable, ... }:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -30,6 +30,8 @@
     # pkgs.hello
     pkgs.gnomeExtensions.volume-scroller-2
     pkgs.gnomeExtensions.advanced-alttab-window-switcher
+    pkgs.gnomeExtensions.clipboard-history
+    pkgs.gnomeExtensions.caffeine
     pkgs.nerd-fonts.fantasque-sans-mono
     pkgs.chezmoi
 
@@ -44,12 +46,13 @@
     pkgs.gh
     pkgs.nmap
     pkgs.dig
-    pkgs.freecad
     pkgs.k9s
     pkgs.pciutils
     pkgs.alsa-utils
     pkgs.docker
     pkgs.usbutils
+    pkgs.wireshark
+    pkgs.freecad
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -108,6 +111,9 @@
       set tabstop=2
       set expandtab
     '';
+    # 26.05 affected defaults
+    withRuby = false; # is default
+    withPython3 = true; # set preference
   };
 
   programs = {
@@ -177,6 +183,7 @@
       enabled-extensions= [ 
         "volume_scroller@francislavoie.github.io"
         "keyboard-backlight-menu@ophir.dev"
+        "clipboard-history@alexsaveau.dev"
       ];
     };
     "org/gnome/desktop/wm/keybindings" = {

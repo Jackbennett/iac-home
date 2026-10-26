@@ -57,5 +57,11 @@
       turbo = "auto";
     };
   };
+  services.udev.extraHwdb = 
+    ''
+    evdev:name:AT Translated Set 2 keyboard:*
+      KEYBOARD_KEY_c9=left
+      KEYBOARD_KEY_d1=right
+    '';
 }
 

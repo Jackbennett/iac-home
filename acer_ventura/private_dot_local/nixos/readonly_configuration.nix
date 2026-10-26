@@ -52,8 +52,8 @@
   services.xserver.enable = true;
 
   # Enable the GNOME Desktop Environment.
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -105,7 +105,6 @@
     ];
   };
 
-  programs.firefox.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -115,6 +114,7 @@
     binfmt = true;
   };
 
+  programs.firefox.enable = true;
 
   programs.steam = {
     enable = true;
@@ -132,9 +132,6 @@
     pkgs.powertop
     pkgs.nushell
     pkgs.google-chrome
-    (appimage-run.override {
-      extraPkgs = pkgs: [ pkgs.xorg.libxshmfence ];
-    })
   ];
 
   
