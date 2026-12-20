@@ -1,0 +1,18 @@
+apiVersion: v1alpha1
+kind: VolumeConfig
+name: EPHEMERAL
+provisioning:
+  maxSize: 80GB
+  grow: false
+---
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: disk-data # Name of the volume.
+# The provisioning describes how the volume is provisioned.
+provisioning:
+    # The disk selector expression.
+    diskSelector:
+        match: disk.readonly == false # The Common Expression Language (CEL) expression to match the disk.
+    maxSize: 30GiB # The maximum size of the volume, if not specified the volume can grow to the size of the
+filesystem:
+    type: xfs

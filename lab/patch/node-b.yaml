@@ -1,7 +1,7 @@
 machine:
   install:
     disk: /dev/disk/by-id/ata-INTEL_SSDSC2KB240G8_BTYF0521019V240AGN
-    image: ghcr.io/siderolabs/installer:v1.10.1
+    image: ghcr.io/siderolabs/installer:v1.14.8
     wipe: true
   network:
     interfaces:
@@ -14,5 +14,3 @@ machine:
           gateway: 192.168.1.5 # The route's gateway (if empty, creates link scope route).
           metric: 1024 # The optional metric for the route.
       mtu: 1500 # The interface's MTU.
-      
-
