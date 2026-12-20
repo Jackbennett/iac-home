@@ -10,12 +10,29 @@
       ./hardware-configuration.nix
     ];
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    settings = {
+      General = {
+        Experimental = true;
+        ControllerMode = "dual";
+        FastConnectable = true;
+      };
+    };
+  };
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   boot.initrd.luks.devices."luks-d6f993c7-6eef-4286-9437-b067b082ad13".device = "/dev/disk/by-uuid/d6f993c7-6eef-4286-9437-b067b082ad13";
   boot.supportedFilesystems = [ "ntfs" ];
+  boot.kernelPackages = pkgs.linuxPackages_6_12;
   networking.hostName = "ventura"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -54,6 +71,7 @@
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
+  services.fwupd.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -82,6 +100,7 @@
     wireplumber.enable = true;
   };
 
+  services.blueman.enable = false;
   services.pipewire.wireplumber.extraConfig = {
     "monitor.bluez.properties" = {
         "bluez5.enable-sbc-xq" = true;
@@ -99,7 +118,7 @@
     isNormalUser = true;
     description = "Jack Bennett";
     # shell = pkgs.nushell;
-    extraGroups = [ "networkmanager" "wheel" "docker"];
+    extraGroups = [ "networkmanager" "wheel" "docker" "input"];
     packages = with pkgs; [
     #  thunderbird
     ];
@@ -116,11 +135,13 @@
 
   programs.firefox.enable = true;
 
+  hardware.steam-hardware.enable = true;
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
     dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
     localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
+    extraPackages = [ pkgs.hidapi ];
   };
 
   # List packages installed in system profile. To search, run:
