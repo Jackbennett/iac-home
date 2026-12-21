@@ -13,9 +13,13 @@ use talosctl gen config files (controlplane.yaml/worker.yaml) as bases to apply 
 Include CP config on the CP nodes.
 Node config per machine.
 
-1. `talosctl config gen --with-secrets` to maintain pki
+1. `talosctl config gen --with-secrets --config-patch-control-plane @cni/patch.cilium-prep.yaml` to maintain pki
+1. `talosctl machineconfig patch ./controlplane.yaml  -p @cni/patch.cilium.yaml` Only apply cilium document to control plany nodes
+    * Only add the Cilium inline manifest to control plane node machine configurations, and make sure all control plane nodes have an identical configuration.
+    * Talos only creates missing resources from inline manifests — it never deletes or updates them. To update the manifest, edit all control plane machine configurations and run talosctl upgrade-k8s.
+    * https://docs.siderolabs.com/kubernetes-guides/cni/deploying-cilium#method-2-helm inline manifests
 1. `talosctl machineconfig patch ./worker.yaml -p @patch/common.yaml -p @patch/node-<X>.yaml` to view the changes generated
-1. app machineConfig documents works via -p too. see `talosctl machineconfig patch controlplane.yaml -p @patch/node-a-volumes.yaml`
+1. add machineConfig documents works via -p too. see `talosctl machineconfig patch controlplane.yaml -p @patch/node-a-volumes.yaml`
 1. `talosctl apply-config -f ./worker.yaml -p @patch/common.yaml -p @patch/node-<X>.yaml` to apply said configtalosctl
 
 ### Networking
