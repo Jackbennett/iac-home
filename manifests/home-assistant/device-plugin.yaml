@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: usb-device-zbt-2
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/name: usb-device-zbt-2
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: usb-device-zbt-2
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: usb-device-zbt-2
+    spec:
+      automountServiceAccountToken: false
+      priorityClassName: system-node-critical
+      nodeSelector:
+        usb-zbt-2: matter-zbt-2
+      tolerations:
+        - operator: Exists
+          effect: NoExecute
+        - operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: generic-device-plugin
+          image: squat/generic-device-plugin:latest
+          args:
+            - --device
+            - |
+              name: matter-zbt-2
+              groups:
+                - usb:
+                    - vendor: "303a"
+                      product: "831a"
+          resources:
+            requests:
+              cpu: 25m
+              memory: 16Mi
+            limits:
+              memory: 16Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: device-plugin
+              mountPath: /var/lib/kubelet/device-plugins
+            - name: dev
+              mountPath: /dev
+      volumes:
+        - name: device-plugin
+          hostPath:
+            path: /var/lib/kubelet/device-plugins
+        - name: dev
+          hostPath:
+            path: /dev
+  updateStrategy:
+    type: RollingUpdate

@@ -1,0 +1,13 @@
+---
+#! Persistent volume claim to store all homeassistant configuration data
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: homeassistant-local
+  namespace: home-assistant
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi

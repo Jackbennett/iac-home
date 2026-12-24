@@ -1,0 +1,54 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: homeassistant
+  name: homeassistant
+  namespace: home-assistant
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: homeassistant
+  template:
+    metadata:
+      labels:
+        app: homeassistant
+      annotations:
+        enable.version-checker.io/homeassistant: "true"
+        match-regex.version-checker.io/homeassistant: ^((\d*).(\d*).(\d*)|(\d*).(\d*))
+        override-url.version-checker.io/homeassistant: ghcr.io/home-assistant/home-assistant
+    spec:
+      priorityClassName: critical-priority
+      volumes:
+        - name: ha-storage
+          persistentVolumeClaim:
+            claimName: homeassistant-local
+        - name: foo
+          configMap:
+            name: home-assistant
+        - name: db-conn
+          secretRef:
+            name: home-secrets
+            key: db_url
+      containers:
+          # https://github.com/home-assistant/core/releases
+        - image: ghcr.io/home-assistant/home-assistant:2026.12.3
+          name: homeassistant
+          securityContext:
+            privileged: false
+          resources:
+            limits:
+              memory: 1024Mi
+              devic.es/matter-zbt-2: "1"
+            requests:
+              cpu: 250m
+              memory: 1024Mi
+              devic.es/matter-zbt-2: "1"
+          volumeMounts:
+            - mountPath: "/config"
+              name: home-assistant
+            - mountPath: "/config/recorder/"
+              name: db-conn
+              readOnly: true
