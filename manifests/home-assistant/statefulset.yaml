@@ -47,7 +47,10 @@ spec:
               devic.es/matter-zbt-2: "1"
           volumeMounts:
             - mountPath: "/config"
+              name: ha-storage
+            - mountPath: "/config/configuration.yaml"
               name: cfg
+              subpath: configuration.yaml
             - mountPath: "/config/recorder/"
               name: db-conn
               readOnly: true
