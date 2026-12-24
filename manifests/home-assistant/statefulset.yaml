@@ -25,7 +25,7 @@ spec:
         - name: ha-storage
           persistentVolumeClaim:
             claimName: homeassistant-local
-        - name: foo
+        - name: cfg
           configMap:
             name: home-assistant
         - name: db-conn
@@ -48,7 +48,7 @@ spec:
               devic.es/matter-zbt-2: "1"
           volumeMounts:
             - mountPath: "/config"
-              name: home-assistant
+              name: cfg
             - mountPath: "/config/recorder/"
               name: db-conn
               readOnly: true
