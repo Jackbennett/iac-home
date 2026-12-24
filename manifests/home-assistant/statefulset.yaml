@@ -20,7 +20,6 @@ spec:
         match-regex.version-checker.io/homeassistant: ^((\d*).(\d*).(\d*)|(\d*).(\d*))
         override-url.version-checker.io/homeassistant: ghcr.io/home-assistant/home-assistant
     spec:
-      priorityClassName: critical-priority
       volumes:
         - name: ha-storage
           persistentVolumeClaim:
