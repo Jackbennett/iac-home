@@ -51,6 +51,7 @@ spec:
             - mountPath: "/config/configuration.yaml"
               name: cfg
               subpath: configuration.yaml
-            - mountPath: "/config/recorder/"
+            - mountPath: "/config/secrets.yaml"
               name: db-conn
+              subpath: secrets.yaml
               readOnly: true
