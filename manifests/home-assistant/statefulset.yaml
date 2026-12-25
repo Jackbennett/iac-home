@@ -49,8 +49,9 @@ spec:
             - mountPath: "/config"
               name: ha-storage
             - mountPath: "/config/configuration.yaml"
-              name: cfg
               subpath: configuration.yaml
+              readOnly: true
+              name: cfg
             - mountPath: "/config/secrets.yaml"
               name: db-conn
               subpath: secrets.yaml
