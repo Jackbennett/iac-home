@@ -28,9 +28,8 @@ spec:
           configMap:
             name: home-assistant
         - name: db-conn
-          secretRef:
-            name: home-secrets
-            key: db_url
+          secret:
+            secretName: home-secrets
       containers:
           # https://github.com/home-assistant/core/releases
         - image: ghcr.io/home-assistant/home-assistant:2026.12.3
@@ -49,10 +48,10 @@ spec:
             - mountPath: "/config"
               name: ha-storage
             - mountPath: "/config/configuration.yaml"
-              subpath: configuration.yaml
+              subPath: "configuration.yaml"
               readOnly: true
               name: cfg
             - mountPath: "/config/secrets.yaml"
               name: db-conn
-              subpath: secrets.yaml
+              subPath: secrets.yaml
               readOnly: true

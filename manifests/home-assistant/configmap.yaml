@@ -9,5 +9,5 @@ data:
     http:
       use_x_forwarded_for: true
     recorder:
-      db_url: !secret recorder.db_conn
+      db_url: !secret db_url
       commit_interval: 30
