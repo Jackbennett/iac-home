@@ -32,10 +32,8 @@ spec:
             - |
               name: matter-zbt-2
               groups:
-                - usb:
-                    - vendor: "303a"
-                      product: "831a"
-                      serial: "B81F3FCFB6E8"
+                - paths:
+                  - path: /dev/serial/by-id/usb-Nabu_Casa_ZBT-2_B81F3FCFB6E8-if00
           resources:
             requests:
               cpu: 25m
