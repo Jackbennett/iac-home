@@ -27,7 +27,7 @@ spec:
         - name: generic-device-plugin
           image: squat/generic-device-plugin:latest
           args:
-            - --log-level all
+            - --log-level=all
             - --device
             - |
               name: matter-zbt-2
